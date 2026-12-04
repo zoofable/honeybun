@@ -484,6 +484,42 @@ document.addEventListener("DOMContentLoaded", function () {
         });
     }
 
+
+    // Custom-order event date: block past dates and open the native calendar
+    // when the date field itself is clicked.
+    var eventDate = document.getElementById("event-date");
+    if (eventDate) {
+        var now = new Date();
+        var localToday = [
+            now.getFullYear(),
+            String(now.getMonth() + 1).padStart(2, "0"),
+            String(now.getDate()).padStart(2, "0")
+        ].join("-");
+        eventDate.min = localToday;
+
+        eventDate.addEventListener("click", function () {
+            if (typeof eventDate.showPicker === "function") {
+                try { eventDate.showPicker(); } catch (pickerError) {}
+            }
+        });
+
+        var customOrderForm = eventDate.closest("form");
+        if (customOrderForm) {
+            customOrderForm.addEventListener("submit", function (event) {
+                if (eventDate.value && eventDate.value < localToday) {
+                    event.preventDefault();
+                    eventDate.setCustomValidity("Please choose today or a future date.");
+                    eventDate.reportValidity();
+                } else {
+                    eventDate.setCustomValidity("");
+                }
+            });
+            eventDate.addEventListener("change", function () {
+                eventDate.setCustomValidity("");
+            });
+        }
+    }
+
     var quickCart = document.querySelector(".quick-cart");
     if (quickCart && catalogue) {
         quickCart.setAttribute("href", "#product-catalogue");

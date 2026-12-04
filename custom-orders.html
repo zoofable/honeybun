@@ -73,15 +73,27 @@
           </div>
           <p>
             Prefer to talk?
-            <a href="tel:+918595061020">Call us at +91 85950 61020.</a>
+            <a href="tel:+918595061020">Call us at +91 85950 61020</a>
+            <span> or </span>
+            <a href="sms:+918595061020">text us</a>.
           </p>
         </div>
         <form
           class="contact-form"
-          action="mailto:hey.honeyhoneybun@gmail.com"
-          method="post"
-          enctype="text/plain"
+          action="https://api.web3forms.com/submit"
+          method="POST"
         >
+          <input
+            type="hidden"
+            name="access_key"
+            value="6fc42125-fd68-4eea-b415-e540d3a4c898"
+          />
+          <input
+            type="hidden"
+            name="subject"
+            value="New Honeybun custom order enquiry"
+          />
+          <input type="hidden" name="from_name" value="Honeybun Website" />
           <p class="eyebrow">LET'S DREAM IT UP</p>
           <h2>Tell us what you're dreaming up.</h2>
           <label for="custom-name">Your name</label
@@ -115,8 +127,8 @@
             Send My Enquiry
           </button>
           <p class="small-note">
-            Your email app will open with your enquiry. We aim to respond within
-            24 hours.
+            Your enquiry will be sent directly to our inbox. We aim to respond
+            within 24 hours.
           </p>
         </form>
       </section>

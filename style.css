@@ -239,7 +239,17 @@ details p { margin-bottom: 0; color: #795A43; }
     text-decoration: none;
     border: 1px solid transparent;
 }
-.quick-action:hover, .quick-action:focus-visible { background: #F4E5C8; border-color: #D9C4A2; }
+ .quick-action:hover, .quick-action:focus-visible {
+    background: #68452F;
+    border-color: #68452F;
+    color: #FFF5DF;
+}
+.quick-action:hover .cart-icon,
+.quick-action:focus-visible .cart-icon { stroke: #FFF5DF; }
+.quick-action:hover .call-icon,
+.quick-action:focus-visible .call-icon { fill: #FFF5DF; }
+.quick-action:hover .whatsapp-icon,
+.quick-action:focus-visible .whatsapp-icon { fill: #FFF5DF; }
 .quick-action span { font-size: 20px; line-height: 1; }
 .quick-action small { font-size: 10px; font-weight: 800; }
 .quick-cart { background: #FFF5DF; border-color: #C7A77E; }
@@ -321,8 +331,9 @@ h1 em { font-weight: 400; }
     transition: transform .18s ease, background .18s ease, box-shadow .18s ease;
 }
 .quick-action:hover, .quick-action:focus-visible {
-    background: #E9B94F;
+    background: #68452F;
     border-color: #68452F;
+    color: #FFF5DF;
     transform: translateX(-3px);
 }
 .quick-action span { font-size: 21px; }
